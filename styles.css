@@ -632,6 +632,108 @@ textarea.field {
   box-shadow: 0 0 0 4px rgba(23, 125, 115, 0.1);
 }
 
+.repeater {
+  display: grid;
+  gap: 12px;
+}
+
+.repeater-row {
+  padding: 15px;
+  border: 1px solid #dce7e2;
+  border-radius: 13px;
+  background: #f8fbf9;
+}
+
+.repeater-row__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.repeater-row__header strong {
+  color: #365c54;
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+}
+
+.repeater-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.repeater-row--materials .repeater-fields {
+  grid-template-columns: minmax(0, 1fr) minmax(125px, 0.34fr);
+}
+
+.repeater-field {
+  display: grid;
+  gap: 6px;
+}
+
+.repeater-field--wide {
+  grid-column: 1 / -1;
+}
+
+.repeater-field__label {
+  color: #58716b;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.repeater-field .field {
+  min-height: 44px;
+  background: #fff;
+}
+
+.repeater-remove {
+  min-height: 29px;
+  padding: 4px 9px;
+  border: 1px solid #ead3d0;
+  border-radius: 8px;
+  background: #fff8f7;
+  color: #a64c44;
+  cursor: pointer;
+  font-size: 0.69rem;
+  font-weight: 700;
+}
+
+.repeater-remove:hover:not(:disabled) {
+  border-color: #dba9a3;
+  background: #fff0ee;
+}
+
+.repeater-remove:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.repeater-add {
+  justify-self: start;
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px dashed #9cc7bc;
+  border-radius: 10px;
+  background: #f3faf7;
+  color: var(--brand-dark);
+  cursor: pointer;
+  font-size: 0.77rem;
+  font-weight: 750;
+}
+
+.repeater-add::before {
+  margin-right: 7px;
+  content: "+";
+  font-size: 1rem;
+}
+
+.repeater-add:hover {
+  border-style: solid;
+  background: var(--brand-light);
+}
+
 .option-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1154,6 +1256,19 @@ dialog::backdrop {
 
   .option-grid {
     grid-template-columns: 1fr;
+  }
+
+  .repeater-row {
+    padding: 13px 11px;
+  }
+
+  .repeater-fields,
+  .repeater-row--materials .repeater-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .repeater-field--wide {
+    grid-column: auto;
   }
 
   .form-navigation .button {

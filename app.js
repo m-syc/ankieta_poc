@@ -120,64 +120,73 @@ const sections = [
       {
         id: "q11",
         label: "Podłoga na gruncie / w piwnicy nieogrzewanej: materiały i ich grubości",
-        type: "textarea",
-        placeholder: "np. beton 12 cm, jastrych 5 cm, posadzka 1 cm",
-        hint: "Wypisz warstwy od góry lub dołu i podaj grubość każdej z nich. Wystarczy opis znanych warstw."
+        type: "materials",
+        addLabel: "Dodaj materiał",
+        materialPlaceholder: "np. beton, jastrych, posadzka",
+        hint: "Dodaj każdą warstwę osobno, zaczynając np. od betonu. Grubość wpisuj w centymetrach."
       },
       {
         id: "q12",
         label: "Podłoga na gruncie / w piwnicy nieogrzewanej: rodzaj ocieplenia i jego grubość (cm)",
-        type: "text",
-        placeholder: "np. styropian EPS 100, 10 cm",
-        hint: "Szukaj informacji w projekcie lub na pozostawionych etykietach płyt. Jeśli nie wiesz, podaj jedynie rodzaj warstwy."
+        type: "materials",
+        addLabel: "Dodaj ocieplenie",
+        materialPlaceholder: "np. styropian EPS 100",
+        hint: "Szukaj informacji w projekcie lub na pozostawionych etykietach płyt. Każdy materiał ocieplenia dodaj osobno."
       },
       {
         id: "q13",
         label: "Ściany zewnętrzne: materiały i ich grubości (cm)",
-        type: "textarea",
-        placeholder: "np. pustak ceramiczny 25 cm + cegła 6 cm",
+        type: "materials",
+        addLabel: "Dodaj materiał",
+        materialPlaceholder: "np. pustak ceramiczny, cegła",
         hint: "Podaj materiał konstrukcyjny i warstwy elewacyjne, np. pustak, cegła lub beton komórkowy. Każdy materiał możesz wpisać w osobnej linii."
       },
       {
         id: "q14",
         label: "Ściany zewnętrzne: rodzaj ocieplenia i jego grubość (cm)",
-        type: "text",
-        placeholder: "np. styropian grafitowy 20 cm",
+        type: "materials",
+        addLabel: "Dodaj ocieplenie",
+        materialPlaceholder: "np. styropian grafitowy, wełna",
         hint: "Podaj materiał ocieplenia i łączną grubość. Możliwe przykłady to styropian, styropian grafitowy lub wełna mineralna."
       },
       {
         id: "q15",
         label: "Strop nad ogrzewaną kondygnacją: materiał i jego grubość (cm)",
-        type: "text",
-        placeholder: "np. żelbet 16 cm",
+        type: "materials",
+        addLabel: "Dodaj materiał",
+        materialPlaceholder: "np. żelbet",
         hint: "Dotyczy stropu graniczącego z kolejnym poziomem ogrzewanego budynku lub poddasza. Jeśli masz projekt, wykorzystaj grubość z przekroju."
       },
       {
         id: "q16",
         label: "Strop nad ogrzewaną kondygnacją: rodzaj ocieplenia i jego grubość (cm)",
-        type: "text",
-        placeholder: "np. wełna mineralna 25 cm",
+        type: "materials",
+        addLabel: "Dodaj ocieplenie",
+        materialPlaceholder: "np. wełna mineralna",
         hint: "Podaj materiał, który ogranicza ucieczkę ciepła przez strop lub dach, oraz jego łączną grubość."
       },
       {
         id: "q17",
         label: "Strop nad nieogrzewaną piwnicą: materiał, ocieplenie i grubości (cm)",
-        type: "textarea",
-        placeholder: "np. żelbet 14 cm, styropian 10 cm",
-        hint: "Jeżeli pytanie nie dotyczy budynku, wpisz „Nie dotyczy”. W innym przypadku opisz kolejno konstrukcję i warstwę ocieplenia."
+        type: "materials",
+        addLabel: "Dodaj warstwę",
+        materialPlaceholder: "np. żelbet, styropian",
+        hint: "Dodaj kolejno konstrukcję i każdą warstwę ocieplenia. Jeżeli pytanie nie dotyczy budynku, pozostaw puste pola."
       },
       {
         id: "q18",
         label: "Skosy dachowe: materiał i jego grubość (cm)",
-        type: "text",
-        placeholder: "np. płyta OSB 2,5 cm, płyta gipsowa 1,25 cm",
-        hint: "Opisz warstwy konstrukcyjne pochyłego dachu. Jeżeli budynek ma płaski dach, wpisz „Nie dotyczy”."
+        type: "materials",
+        addLabel: "Dodaj materiał",
+        materialPlaceholder: "np. płyta OSB, płyta gipsowa",
+        hint: "Dodaj osobno warstwy konstrukcyjne pochyłego dachu. Jeżeli budynek ma płaski dach, pozostaw puste pola."
       },
       {
         id: "q19",
         label: "Skosy dachowe: rodzaj ocieplenia i jego grubość (cm)",
-        type: "text",
-        placeholder: "np. wełna mineralna między krokwiami 20 cm",
+        type: "materials",
+        addLabel: "Dodaj ocieplenie",
+        materialPlaceholder: "np. wełna mineralna między krokwiami",
         hint: "Uwzględnij ocieplenie między krokwiami i ewentualne dodatkowe warstwy ocieplenia."
       },
       {
@@ -204,10 +213,9 @@ const sections = [
       },
       {
         id: "q22",
-        label: "Drzwi zewnętrzne: materiał, grubość, wymiary, rok montażu i współczynnik U",
-        type: "textarea",
-        placeholder: "Drzwi 1: stal, 7 cm, 0,9 × 2,1 m, 2019, U nieznany",
-        hint: "Opisz każdy komplet drzwi osobno. Jeśli współczynnik U jest widoczny na etykiecie, podaj go; w przeciwnym razie wpisz „nieznany”."
+        label: "Drzwi zewnętrzne: parametry każdego zestawu",
+        type: "doors",
+        hint: "Dodaj każdy komplet drzwi osobno. Jeśli współczynnik U nie jest znany, pozostaw to pole puste."
       },
       {
         id: "q23",
@@ -236,9 +244,8 @@ const sections = [
       },
       {
         id: "q26",
-        label: "Okna zewnętrzne: wymiary, rok montażu, rodzaj, współczynnik U i kierunek świata",
-        type: "textarea",
-        placeholder: "Okno 1: 1,4 × 1,5 m, 2020, 3-szybowe, U 0,9, południe",
+        label: "Okna zewnętrzne: parametry każdego zestawu",
+        type: "windows",
         hint: "Podaj wysokość i szerokość każdego zestawu. Jeśli jest wiele identycznych okien, możesz zapisać ich liczbę i wspólne parametry."
       }
     ]
@@ -389,6 +396,57 @@ const sections = [
 ];
 
 const totalQuestions = sections.reduce((total, section) => total + section.questions.length, 0);
+const questionById = new Map(
+  sections.flatMap((section) => section.questions.map((question) => [question.id, question]))
+);
+
+const repeaterFields = {
+  materials: [
+    {
+      key: "material",
+      label: "Materiał / warstwa",
+      placeholder: "np. beton, styropian, żelbet",
+      wide: true
+    },
+    {
+      key: "thickness",
+      label: "Grubość (cm)",
+      type: "number",
+      placeholder: "np. 12",
+      min: 0,
+      step: "0.1"
+    }
+  ],
+  doors: [
+    { key: "material", label: "Materiał", placeholder: "np. stal, PCV, drewno" },
+    { key: "thickness", label: "Grubość (cm)", type: "number", placeholder: "np. 7", min: 0, step: "0.1" },
+    { key: "width", label: "Szerokość (m)", type: "number", placeholder: "np. 0,9", min: 0, step: "0.01" },
+    { key: "height", label: "Wysokość (m)", type: "number", placeholder: "np. 2,1", min: 0, step: "0.01" },
+    { key: "year", label: "Rok montażu", type: "number", placeholder: "np. 2019", min: 1900, max: 2100 },
+    { key: "uValue", label: "Współczynnik U", type: "number", placeholder: "np. 1,1", min: 0, step: "0.01" },
+    { key: "notes", label: "Dodatkowe informacje", placeholder: "np. drzwi do garażu", wide: true }
+  ],
+  windows: [
+    { key: "width", label: "Szerokość (m)", type: "number", placeholder: "np. 1,4", min: 0, step: "0.01" },
+    { key: "height", label: "Wysokość (m)", type: "number", placeholder: "np. 1,5", min: 0, step: "0.01" },
+    { key: "year", label: "Rok montażu", type: "number", placeholder: "np. 2020", min: 1900, max: 2100 },
+    {
+      key: "glazing",
+      label: "Rodzaj pakietu",
+      type: "select",
+      options: ["Jednoszybowe", "Dwuszybowe", "Trzyszybowe"]
+    },
+    { key: "uValue", label: "Współczynnik U", type: "number", placeholder: "np. 0,9", min: 0, step: "0.01" },
+    {
+      key: "direction",
+      label: "Kierunek świata",
+      type: "select",
+      options: ["Północ", "Południe", "Wschód", "Zachód", "Północny wschód", "Południowy wschód", "Południowy zachód", "Północny zachód"]
+    },
+    { key: "quantity", label: "Liczba identycznych zestawów", type: "number", placeholder: "np. 3", min: 1, step: "1" },
+    { key: "notes", label: "Dodatkowe informacje", placeholder: "np. okna balkonowe", wide: true }
+  ]
+};
 
 let answers = {};
 let currentSection = 0;
@@ -458,6 +516,9 @@ function saveDraft() {
 
 function hasAnswer(questionId) {
   const value = answers[questionId];
+  if (Array.isArray(value)) {
+    return value.some((row) => Object.values(row).some((entry) => String(entry ?? "").trim() !== ""));
+  }
   if (typeof value === "string" && value.trim()) {
     return true;
   }
@@ -541,6 +602,8 @@ function renderQuestion(question) {
 
   if (question.type === "radio") {
     card.append(renderRadioOptions(question));
+  } else if (repeaterFields[question.type]) {
+    card.append(renderRepeater(question));
   } else {
     const field = document.createElement(question.type === "textarea" ? "textarea" : "input");
     field.className = "field";
@@ -605,6 +668,94 @@ function renderRadioOptions(question) {
     wrapper.append(other);
   }
 
+  return wrapper;
+}
+
+function getRepeaterRows(question) {
+  const savedValue = answers[question.id];
+  if (Array.isArray(savedValue) && savedValue.length > 0) {
+    return savedValue;
+  }
+  if (typeof savedValue === "string" && savedValue.trim()) {
+    return [{ [question.type === "materials" ? "material" : "notes"]: savedValue }];
+  }
+  return [{}];
+}
+
+function renderRepeater(question) {
+  const wrapper = createElement("div", "repeater");
+  const rows = getRepeaterRows(question);
+  const fields = repeaterFields[question.type];
+  const itemName = question.type === "doors" ? "Drzwi" : question.type === "windows" ? "Okno" : "Materiał";
+
+  rows.forEach((row, rowIndex) => {
+    const rowElement = createElement("div", `repeater-row repeater-row--${question.type}`);
+    const rowHeader = createElement("div", "repeater-row__header");
+    const rowTitle = createElement("strong", "", question.type === "materials" ? `${itemName} ${rowIndex + 1}` : `${itemName} ${rowIndex + 1}`);
+    const removeButton = createElement("button", "repeater-remove", "Usuń");
+
+    removeButton.type = "button";
+    removeButton.dataset.repeaterRemove = question.id;
+    removeButton.dataset.rowIndex = rowIndex;
+    removeButton.setAttribute("aria-label", `Usuń ${itemName.toLowerCase()} ${rowIndex + 1}`);
+    rowHeader.append(rowTitle, removeButton);
+
+    if (rows.length === 1) {
+      removeButton.disabled = true;
+      removeButton.title = "Pozostaw przynajmniej jeden pusty wiersz";
+    }
+
+    const fieldGrid = createElement("div", "repeater-fields");
+    fields.forEach((field) => {
+      const fieldWrapper = createElement(
+        "label",
+        `repeater-field${field.wide ? " repeater-field--wide" : ""}`
+      );
+      const labelText = createElement("span", "repeater-field__label", field.label);
+      const input = document.createElement(field.type === "select" ? "select" : "input");
+      const inputId = `${question.id}-${rowIndex}-${field.key}`;
+
+      input.className = "field";
+      input.id = inputId;
+      input.dataset.repeaterQuestion = question.id;
+      input.dataset.rowIndex = rowIndex;
+      input.dataset.field = field.key;
+      if (field.type === "select") {
+        const placeholderOption = document.createElement("option");
+        placeholderOption.value = "";
+        placeholderOption.textContent = "Wybierz…";
+        input.append(placeholderOption);
+        field.options.forEach((optionText) => {
+          const option = document.createElement("option");
+          option.value = optionText;
+          option.textContent = optionText;
+          input.append(option);
+        });
+      } else {
+        input.type = field.type || "text";
+        input.placeholder = field.key === "material" && question.materialPlaceholder
+          ? question.materialPlaceholder
+          : field.placeholder || "";
+        if (field.min !== undefined) input.min = field.min;
+        if (field.max !== undefined) input.max = field.max;
+        if (field.step !== undefined) input.step = field.step;
+        if (field.type === "number") input.inputMode = "decimal";
+      }
+      input.value = row[field.key] ?? "";
+      fieldWrapper.htmlFor = inputId;
+      fieldWrapper.append(labelText, input);
+      fieldGrid.append(fieldWrapper);
+    });
+
+    rowElement.append(rowHeader, fieldGrid);
+    wrapper.append(rowElement);
+  });
+
+  const addButton = createElement("button", "repeater-add", question.addLabel || `Dodaj ${itemName.toLowerCase()}`);
+  addButton.type = "button";
+  addButton.dataset.repeaterAdd = question.id;
+  addButton.setAttribute("aria-label", question.addLabel || `Dodaj ${itemName.toLowerCase()}`);
+  wrapper.append(addButton);
   return wrapper;
 }
 
@@ -681,6 +832,15 @@ function buildPayload() {
     section.questions.forEach((question) => {
       let value = answers[question.id] ?? "";
       if (value === "other") value = answers[`${question.id}_other`] ?? "";
+      if (Array.isArray(value)) {
+        value = value
+          .map((row) => Object.fromEntries(
+            Object.entries(row)
+              .map(([key, entry]) => [key, typeof entry === "string" ? entry.trim() : entry])
+              .filter(([, entry]) => String(entry ?? "") !== "")
+          ))
+          .filter((row) => Object.keys(row).length > 0);
+      }
       answerList.push({
         number: Number(question.id.slice(1)),
         section: section.title,
@@ -763,6 +923,30 @@ function showToast(message, isError = false) {
 }
 
 elements.questionList.addEventListener("click", (event) => {
+  const addButton = event.target.closest("[data-repeater-add]");
+  if (addButton) {
+    const question = questionById.get(addButton.dataset.repeaterAdd);
+    if (!question) return;
+    answers[question.id] = getRepeaterRows(question).map((row) => ({ ...row }));
+    answers[question.id].push({});
+    renderSection();
+    const newRow = elements.questionList.querySelector(
+      `[data-repeater-question="${question.id}"][data-row-index="${answers[question.id].length - 1}"]`
+    );
+    newRow?.focus();
+    return;
+  }
+
+  const removeButton = event.target.closest("[data-repeater-remove]");
+  if (removeButton && !removeButton.disabled) {
+    const question = questionById.get(removeButton.dataset.repeaterRemove);
+    if (!question) return;
+    answers[question.id] = getRepeaterRows(question).map((row) => ({ ...row }));
+    answers[question.id].splice(Number(removeButton.dataset.rowIndex), 1);
+    renderSection();
+    return;
+  }
+
   const hintButton = event.target.closest(".hint-button");
   if (!hintButton) return;
   const hint = document.getElementById(hintButton.getAttribute("aria-controls"));
@@ -772,6 +956,21 @@ elements.questionList.addEventListener("click", (event) => {
 });
 
 elements.questionList.addEventListener("input", (event) => {
+  const repeaterField = event.target.closest("[data-repeater-question]");
+  if (repeaterField) {
+    const questionId = repeaterField.dataset.repeaterQuestion;
+    const question = questionById.get(questionId);
+    if (!question) return;
+    const rows = getRepeaterRows(question).map((row) => ({ ...row }));
+    const rowIndex = Number(repeaterField.dataset.rowIndex);
+    rows[rowIndex] = { ...(rows[rowIndex] || {}), [repeaterField.dataset.field]: repeaterField.value };
+    answers[questionId] = rows;
+    updateProgress();
+    renderNavigation();
+    saveDraft();
+    return;
+  }
+
   const field = event.target.closest("[data-question]");
   if (!field) return;
   const questionId = field.dataset.question;
