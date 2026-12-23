@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123f3b">
+  <meta name="description" content="Ankieta z danymi budynku i instalacji do wstępnej oceny doboru pompy ciepła.">
+  <title>Dane budynku — dobór pompy ciepła</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__glow hero__glow--one"></div>
+    <div class="hero__glow hero__glow--two"></div>
+    <div class="hero__inner">
+      <a class="brand" href="#survey" aria-label="Przejdź do ankiety">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4.5 10.3 12 4l7.5 6.3v8.2a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5v-8.2Z"/>
+            <path d="M9 20v-6h6v6M8 9.2h8"/>
+          </svg>
+        </span>
+        <span>Termo<span class="brand__accent">Forma</span></span>
+      </a>
+
+      <div class="hero__content">
+        <div class="hero__copy">
+          <p class="eyebrow">Wstępna ocena instalacji</p>
+          <h1>Dane budynku do doboru pompy ciepła</h1>
+          <p class="hero__lead">
+            Zbierz potrzebne informacje krok po kroku. Możesz pominąć pytania,
+            których nie dotyczą lub na które nie znasz odpowiedzi.
+          </p>
+          <div class="hero__meta">
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+              około 20 minut
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+              automatyczny zapis
+            </span>
+          </div>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="house-card">
+            <svg class="house" viewBox="0 0 180 150">
+              <path class="house__roof" d="M21 68 90 17l69 51"/>
+              <path class="house__body" d="M38 59v72h104V59"/>
+              <rect x="58" y="83" width="24" height="22" rx="2"/>
+              <rect x="99" y="83" width="24" height="48" rx="2"/>
+              <path d="M14 132h152"/>
+            </svg>
+            <span class="energy-pill">
+              <svg viewBox="0 0 24 24"><path d="m13 2-8 12h7l-1 8 8-12h-7l1-8Z"/></svg>
+              komfort i oszczędność
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell" id="survey">
+    <aside class="sidebar" aria-label="Nawigacja ankiety">
+      <div class="progress-card">
+        <div class="progress-card__top">
+          <span>Postęp ankiety</span>
+          <strong id="progressPercent">0%</strong>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Ukończenie ankiety" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="progressBar"></span>
+        </div>
+        <p><strong id="answeredCount">0</strong> z 41 odpowiedzi</p>
+      </div>
+
+      <nav class="section-nav" aria-label="Sekcje ankiety">
+        <p class="section-nav__label">Sekcje</p>
+        <ol id="sectionList"></ol>
+      </nav>
+
+      <div class="draft-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 9.4 8 10 4.6-.6 8-5 8-10V6l-8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+        <p><strong>Szkic zostaje na tym urządzeniu.</strong><br>Możesz wrócić do ankiety później.</p>
+      </div>
+
+      <button class="text-button" id="clearDraftButton" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-8 0 1 14h8l1-14"/></svg>
+        Wyczyść szkic
+      </button>
+    </aside>
+
+    <section class="survey-panel" aria-labelledby="sectionTitle">
+      <div id="formView">
+        <div class="survey-panel__header">
+          <div>
+            <p class="step-label" id="stepLabel">Krok 1 z 8</p>
+            <h2 id="sectionTitle">Informacje podstawowe</h2>
+            <p id="sectionDescription"></p>
+          </div>
+          <span class="step-badge" id="stepBadge">1</span>
+        </div>
+
+        <form id="surveyForm" novalidate>
+          <div class="question-list" id="questionList"></div>
+
+          <div class="form-navigation">
+            <button class="button button--secondary" id="backButton" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              Wstecz
+            </button>
+            <button class="button button--primary" id="nextButton" type="button">
+              Dalej
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <section class="success-view" id="successView" hidden aria-labelledby="successTitle">
+        <div class="success-view__icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+        </div>
+        <p class="eyebrow">Ankieta została zapisana</p>
+        <h2 id="successTitle">Dziękujemy za przekazanie danych</h2>
+        <p>Odpowiedzi wysłano do dalszej oceny. W razie potrzeby możesz pobrać lokalną kopię podsumowania.</p>
+        <div class="success-view__actions">
+          <button class="button button--primary" id="downloadButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg>
+            Pobierz kopię
+          </button>
+          <button class="button button--secondary" id="restartButton" type="button">Wypełnij ponownie</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <p>PoC ankiety · Dane pozostają na urządzeniu do momentu wysłania.</p>
+    <p>Nie podawaj haseł ani danych dostępowych.</p>
+  </footer>
+
+  <dialog class="review-dialog" id="reviewDialog" aria-labelledby="reviewTitle">
+    <div class="review-dialog__header">
+      <div>
+        <p class="eyebrow">Ostatni krok</p>
+        <h2 id="reviewTitle">Sprawdź odpowiedzi</h2>
+      </div>
+      <button class="icon-button" id="closeReviewButton" type="button" aria-label="Zamknij podsumowanie">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="review-summary">
+      <div><strong id="reviewAnsweredCount">0</strong><span>odpowiedzi</span></div>
+      <div><strong id="reviewCompletedSections">0</strong><span>sekcji z danymi</span></div>
+    </div>
+    <p class="review-dialog__note" id="reviewNote"></p>
+    <div class="review-sections" id="reviewSections"></div>
+    <div class="review-dialog__actions">
+      <button class="button button--secondary" id="editAnswersButton" type="button">Wróć do ankiety</button>
+      <button class="button button--primary" id="submitButton" type="button">
+        <span id="submitButtonText">Wyślij ankietę</span>
+      </button>
+    </div>
+  </dialog>
+
+  <dialog class="confirm-dialog" id="clearDialog" aria-labelledby="clearDialogTitle">
+    <h2 id="clearDialogTitle">Wyczyścić szkic ankiety?</h2>
+    <p>Wszystkie zapisane na tym urządzeniu odpowiedzi zostaną usunięte. Tej operacji nie można cofnąć.</p>
+    <div class="confirm-dialog__actions">
+      <button class="button button--secondary" id="cancelClearButton" type="button">Anuluj</button>
+      <button class="button button--danger" id="confirmClearButton" type="button">Wyczyść szkic</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
