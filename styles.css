@@ -85,6 +85,43 @@ svg {
   padding: 28px 0 54px;
 }
 
+.hero__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.survey-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  background: rgba(5, 34, 30, 0.2);
+  backdrop-filter: blur(7px);
+}
+
+.survey-tabs__link {
+  padding: 8px 13px;
+  border-radius: 9px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.78rem;
+  font-weight: 720;
+  text-decoration: none;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.survey-tabs__link:hover,
+.survey-tabs__link--active {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.survey-tabs__link--active {
+  box-shadow: inset 0 0 0 1px rgba(199, 233, 107, 0.36);
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -539,6 +576,11 @@ h1 {
   box-shadow: 0 0 0 4px rgba(23, 125, 115, 0.07);
 }
 
+.question-card--invalid {
+  border-color: #d88b85;
+  box-shadow: 0 0 0 4px rgba(182, 63, 63, 0.08);
+}
+
 .question-card__header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -561,6 +603,11 @@ h1 {
   color: var(--brand);
   font-size: 0.8rem;
   font-weight: 800;
+}
+
+.required-mark {
+  color: var(--danger);
+  font-size: 0.9rem;
 }
 
 .hint-button {
@@ -800,6 +847,23 @@ textarea.field {
   border-radius: 50%;
   background: var(--brand);
   content: "";
+}
+
+.option .checkbox-mark {
+  border-radius: 5px;
+}
+
+.option input:checked + .checkbox-mark::after {
+  inset: 1px 4px 4px 1px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  border-radius: 0;
+  background: transparent;
+  transform: rotate(45deg);
+}
+
+.option input:checked + .checkbox-mark {
+  background: var(--brand);
 }
 
 .other-field {
@@ -1131,6 +1195,23 @@ dialog::backdrop {
 }
 
 @media (max-width: 780px) {
+  .hero__topbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 17px;
+  }
+
+  .survey-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .survey-tabs__link {
+    padding: 9px 7px;
+    text-align: center;
+  }
+
   .hero__inner {
     width: min(100% - 30px, 640px);
     padding-bottom: 68px;
