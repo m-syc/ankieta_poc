@@ -30,9 +30,9 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
-          # Enable Pages in repository settings, or provide a PAT with Pages write permission.
+          # Set Settings > Pages > Source to GitHub Actions, or provide a PAT with Pages write permission.
           token: ${{ secrets.PAGES_ADMIN_TOKEN || github.token }}
-          enablement: true
+          enablement: ${{ secrets.PAGES_ADMIN_TOKEN != '' }}
       - name: Prepare public files
         run: |
           mkdir public
